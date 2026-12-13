@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BravePay service ideas</title>
+<meta name="claude:search" content="A list of services BravePay could add, taken from what Botim, Careem Pay, Tabby and Tamara offer, plus BravePay's own online shop idea for selling digital and physical goods. Show fewer idea cards by app, by kind of service and by how hard they are to add, then tick the ones you like to build a shortlist you can copy. A product ideas list for a Nigerian payments app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Red+Hat+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: short intro, the shop idea shown as a five-step flow, then a
+   wall of idea cards the viewer can narrow down, with a shortlist built by ticking. */
+:root{
+  --paper:#F1F4F3;
+  --surface:#FFFFFF;
+  --ink:#13211E;
+  --muted:#55645F;
+  --line:#D5DDDA;
+  --accent:#0A6B58;       /* emerald: BravePay's own ideas, controls */
+  --accent-soft:#DDEFEA;
+  --wallet:#1D5FA8;       /* Botim, Careem Pay */
+  --wallet-soft:#E1ECF8;
+  --later:#8A3B7A;        /* Tabby, Tamara */
+  --later-soft:#F4E4F0;
+  --warn:#8A5A00;
+  --warn-soft:#FBF0D6;
+  --display:"Red Hat Display","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0F1716;--surface:#18221F;--ink:#E8EFEC;--muted:#9DADA7;--line:#2C3A36;
+    --accent:#4FC3A7;--accent-soft:#17342D;
+    --wallet:#7DB4F0;--wallet-soft:#182A40;
+    --later:#DFA0D2;--later-soft:#362032;
+    --warn:#E9C46A;--warn-soft:#33290F;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0F1716;--surface:#18221F;--ink:#E8EFEC;--muted:#9DADA7;--line:#2C3A36;
+  --accent:#4FC3A7;--accent-soft:#17342D;
+  --wallet:#7DB4F0;--wallet-soft:#182A40;
+  --later:#DFA0D2;--later-soft:#362032;
+  --warn:#E9C46A;--warn-soft:#33290F;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-0.025em}
+h2{font-size:1.5rem;font-weight:700;letter-spacing:-0.01em}
+h3{font-size:1.125rem;font-weight:700}
+p{margin:0}
+header,section{display:flex;flex-direction:column;gap:16px}
+.stamp{font-size:.8125rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.lede{max-width:64ch;color:var(--muted);font-size:1.1rem}
+.hint{color:var(--muted);max-width:68ch}
+.label{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+.today{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.today>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.today p{font-size:.9375rem}
+
+.shop{background:var(--accent-soft);border-radius:18px;padding:26px;gap:18px}
+.shop .lede{color:var(--ink)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.flow li{counter-increment:s;background:var(--surface);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:.9375rem}
+.flow li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--accent);line-height:1}
+.flow b{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two>div{background:var(--surface);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:.9375rem}
+@media (max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.flow,.two,.today{grid-template-columns:1fr}}
+
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:500;font-size:.9rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.count{font-weight:500}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card[hidden]{display:none}
+.card.picked{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.card p{font-size:.9375rem}
+.better{background:var(--paper);border-radius:10px;padding:10px 12px}
+.better .label{display:block;margin-bottom:2px}
+.base{font-size:.8125rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.tag.w{color:var(--wallet);background:var(--wallet-soft)}
+.tag.l{color:var(--later);background:var(--later-soft)}
+.tag.o{color:var(--accent);background:var(--accent-soft)}
+.shop .tag.o{background:var(--surface)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.effort{display:inline-flex;align-items:center;gap:7px;font-size:.8125rem;color:var(--muted);font-weight:500}
+.effort i{display:inline-flex;gap:3px}
+.effort i b{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted)}
+.effort i b.on{background:var(--muted)}
+.pick{display:inline-flex;align-items:center;gap:7px;font-size:.875rem;font-weight:600;cursor:pointer;color:var(--accent)}
+.pick input{width:17px;height:17px;accent-color:var(--accent);margin:0}
+
+.short{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;gap:12px}
+.short ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:.9375rem}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:600;font-size:.875rem;border-radius:10px;padding:9px 14px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.note{font-size:.8125rem;color:var(--muted)}
+.caveat{font-size:.875rem;color:var(--warn);background:var(--warn-soft);border-radius:10px;padding:12px 14px;max-width:76ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="stamp">Ideas list, 13 December 2026</p>
+  <h1>Services we can add to BravePay</h1>
+  <p class="lede">This is a list to choose from. We do not have to add any of it. It shows what four apps (Botim, Careem Pay, Tabby and Tamara) give their customers, and how each service could help BravePay. It also has our own idea, a BravePay shop. Those four apps work in the Gulf (Dubai and Saudi Arabia), so we would change each idea to fit Nigeria.</p>
+</header>
+
+<section class="shop" aria-labelledby="shop-h">
+  <span class="tag o" style="align-self:flex-start">Our own idea</span>
+  <h2 id="shop-h">BravePay Shop: sell anything and get paid in BravePay</h2>
+  <p class="lede">Anyone with a BravePay account can sell. They can sell digital goods, which are things sent over the internet, like e-books, courses, tickets and software. They can also sell physical goods, which are things you can hold, like clothes, food and phones. The buyer pays with BravePay and the money goes into the seller's account.</p>
+  <ol class="flow">
+    <li><b>Open a shop</b>The seller turns on selling in the app. We have already checked their ID.</li>
+    <li><b>Add the goods</b>Add photos, a price and how many are left. Say if each item is digital or physical.</li>
+    <li><b>Share it</b>One link, or one square code a phone camera can read, to share on WhatsApp, Instagram or a poster.</li>
+    <li><b>Buyer pays</b>With money in BravePay, a bank transfer or a card. There is no account number to type.</li>
+    <li><b>Deliver and get paid</b>Digital goods reach the buyer at once. For physical goods, the seller gets the money when the buyer says the goods have arrived.</li>
+  </ol>
+  <div class="two">
+    <div><span class="label">How it helps BravePay</span>Every sale brings a new buyer into BravePay. Sellers keep their money in the app, then use it to send money, pay bills and pay staff. BravePay takes a small fee on each sale.</div>
+    <div><span class="label">What the four apps do not have</span>Tabby and Tamara only work inside other people's shops. Botim and Careem Pay do not let ordinary people open a shop. A shop, payments and salaries in one app would be something only BravePay has.</div>
+  </div>
+</section>
+
+<section aria-labelledby="ideas-h">
+  <h2 id="ideas-h">All the ideas</h2>
+  <p class="hint">Tap the buttons to show fewer cards. Tick the ideas you like. The ones you tick go into the list at the bottom.</p>
+  <div class="filters">
+    <div class="row"><span class="label" id="l-src">Which app has it</span><div class="chips" id="f-src" role="group" aria-labelledby="l-src"></div></div>
+    <div class="row"><span class="label" id="l-cat">Kind of service</span><div class="chips" id="f-cat" role="group" aria-labelledby="l-cat"></div></div>
+    <div class="row"><span class="label" id="l-eff">How hard it is to add</span><div class="chips" id="f-eff" role="group" aria-labelledby="l-eff"></div></div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="short" aria-labelledby="short-h">
+  <h2 id="short-h">Our shortlist</h2>
+  <p class="hint" id="short-empty">Nothing is ticked yet. Tick "Add to shortlist" on any card above.</p>
+  <ol id="short-list"></ol>
+  <div class="acts">
+    <button type="button" class="btn" id="copy">Copy the list</button>
+    <button type="button" class="btn ghost" id="clear">Clear the list</button>
+    <span class="note" id="copy-msg" aria-live="polite"></span>
+  </div>
+  <p class="note">This list is saved on this phone or computer only. Tap "Copy the list" to send it to the team.</p>
+</section>
+
+<p class="caveat">Lending money, sending money abroad, cards, and holding a buyer's money each need a licence (official permission) in Nigeria, or a partner company that has one. Please check with our lawyer before we promise any of them. What we know about the four apps comes from research done on 12 December 2026. It may have changed since then.</p>
+
+</div>
+<script>
+const SRC = {botim:["Botim","w"], careem:["Careem Pay","w"], tabby:["Tabby","l"], tamara:["Tamara","l"], own:["Our own idea","o"]};
+const CAT = {send:"Sending and receiving money", pay:"Paying", later:"Shopping and paying later", card:"Cards and rewards", save:"Saving and borrowing", sell:"Selling", help:"Help"};
+const EFF = {1:"Easy to add", 2:"Needs a partner company", 3:"Big project"};
+
+// s: sources, c: category, e: effort 1-3, w: what it is, b: how it helps BravePay, base: what it needs
+const IDEAS = [
+ {id:"shop-page", n:"A shop page for every seller", s:["own"], c:"sell", e:2, w:"Each seller gets a simple online shop with its own link. It shows everything they sell.", b:"BravePay becomes a place to earn money, and not only a place to keep it.", base:"Uses accounts and ID checks"},
+ {id:"digital-goods", n:"Sell digital goods", s:["own"], c:"sell", e:2, w:"E-books, courses, tickets and software reach the buyer as soon as they pay.", b:"There is nothing to deliver by road, so we can start here and show the shop works.", base:"New"},
+ {id:"physical-goods", n:"Sell physical goods", s:["own"], c:"sell", e:3, w:"Clothes, food, phones and more. The seller sets how many are left and the delivery fee, and the buyer can follow the order.", b:"It reaches the many traders who already sell on WhatsApp and Instagram.", base:"Needs delivery companies"},
+ {id:"pay-links", n:"Payment links", s:["own","tamara"], c:"sell", e:1, w:"The seller types an amount and sends a link. The buyer taps it and pays. There is no account number to copy.", b:"It is the easiest way to start getting paid, even before the full shop is ready.", base:"Uses sending money"},
+ {id:"buyer-protect", n:"Buyer protection", s:["own","tabby","tamara"], c:"sell", e:3, w:"BravePay keeps the buyer's money safe and gives it to the seller when the goods arrive. If they never arrive, the buyer gets the money back.", b:"It removes the biggest fear in buying online, which is paying and getting nothing.", base:"Uses complaints"},
+ {id:"seller-dash", n:"Sales screen for sellers", s:["own"], c:"sell", e:1, w:"One screen that shows today's sales, the items that sell most and the money still to come.", b:"It gives sellers a reason to open BravePay every day.", base:"Uses Stats"},
+ {id:"checkout-btn", n:"Pay with BravePay button", s:["tabby","tamara"], c:"sell", e:3, w:"Other websites put a BravePay button on their payment page, the way shops add Tabby or Tamara.", b:"Shoppers who have never heard of BravePay will see our name.", base:"New"},
+ {id:"refunds", n:"Money back and returns in the app", s:["tamara"], c:"sell", e:2, w:"A buyer asks for their money back inside the app and can see how it is going.", b:"Fewer angry calls to support, and more trust in the shop.", base:"Uses complaints"},
+
+ {id:"pay-by-phone", n:"Pay by phone number", s:["careem","botim"], c:"send", e:1, w:"Send money to a friend with only their phone number or their BravePay name.", b:"It is faster than typing a bank and account number, and it brings friends into the app.", base:"Uses sending money"},
+ {id:"request", n:"Ask for money", s:["botim","careem"], c:"send", e:1, w:"Ask someone to pay you. They agree with one tap.", b:"It is useful for sharing rent, paying back debts and small traders.", base:"Uses sending money"},
+ {id:"split", n:"Share a bill", s:["botim"], c:"send", e:1, w:"Share one payment between several friends. The app collects each person's part.", b:"Every person in the group needs BravePay, so the app spreads by itself.", base:"Uses sending money"},
+ {id:"receive-abroad", n:"Get money from abroad", s:["botim","careem"], c:"send", e:2, w:"Family in other countries send money straight into a BravePay account.", b:"It brings new customers and more money into BravePay, and we lend nothing.", base:"Needs a partner with a licence"},
+ {id:"send-abroad", n:"Send money abroad", s:["careem","botim"], c:"send", e:2, w:"Pay school fees or family in other countries. The app shows the fee and the exchange rate first.", b:"Careem Pay wins customers by saying it charges no fee for this.", base:"Needs a partner with a licence"},
+ {id:"rate-alert", n:"Exchange rate alerts", s:["careem"], c:"send", e:1, w:"The customer picks a rate. The app tells them when the naira reaches it.", b:"A small thing that keeps people opening the app.", base:"Uses alerts"},
+ {id:"chat-pay", n:"Pay inside a chat", s:["botim"], c:"send", e:3, w:"Message a friend, and send or ask for money in the same chat.", b:"Paying feels as easy as sending a text.", base:"New"},
+
+ {id:"more-bills", n:"More kinds of bills", s:["careem","botim"], c:"pay", e:2, w:"School fees, toll payments and government payments, next to data, light and TV.", b:"The more bills one app pays, the less reason people have to open another app.", base:"Uses bills"},
+ {id:"qr", n:"Scan to pay in shops", s:["tamara","careem"], c:"pay", e:2, w:"Pay a shop by pointing the phone camera at its square code.", b:"People can use BravePay at a market stall that has no card machine.", base:"Uses sending money"},
+ {id:"fee-first", n:"Show the fee before paying", s:["botim"], c:"pay", e:1, w:"Every payment shows its exact fee before the customer agrees.", b:"It builds trust. People leave apps that surprise them with charges.", base:"Partly there already"},
+
+ {id:"pay-in-4", n:"Pay in 4 parts", s:["tabby","tamara"], c:"later", e:3, w:"A shopper pays for an item in four parts and pays nothing extra. The shop pays BravePay a fee.", b:"Shoppers buy more, and shops pay us to offer it. It fits well inside a BravePay shop.", base:"Needs permission to lend, and money to lend"},
+ {id:"long-plans", n:"More time to pay for big items", s:["tabby","tamara"], c:"later", e:3, w:"Pay for a phone, fridge or generator a little each month, over 6 to 24 months.", b:"People can buy things they cannot pay for all at once.", base:"Needs permission to lend, and money to lend"},
+ {id:"no-late", n:"No late fees", s:["tamara"], c:"later", e:3, w:"If someone misses a payment, we pause their account. We never add a charge.", b:"A clear and kind promise. It makes us different from loan apps that people do not trust.", base:"A rule we choose"},
+ {id:"deals", n:"Deals and price alerts", s:["tabby","tamara"], c:"later", e:1, w:"Discount codes from partner shops, and an alert when an item the customer is watching gets cheaper.", b:"People have a reason to open the app even when they are not paying anyone.", base:"New"},
+
+ {id:"real-cards", n:"Real cards that give money back", s:["tabby","tamara"], c:"card", e:2, w:"A card on the phone and a plastic card. Each gives back a small part of what the customer spends.", b:"Tabby gives back up to 5%. Getting money back is the main reason people pick one card over another.", base:"Uses the Card screen"},
+ {id:"dollar-card", n:"Dollar card", s:["botim"], c:"card", e:2, w:"A card that holds dollars, for paying foreign websites and monthly services.", b:"It fixes a daily problem for Nigerians who pay for things abroad.", base:"Needs a card company"},
+ {id:"plus", n:"BravePay Plus", s:["careem","tabby","tamara","botim"], c:"card", e:3, w:"The customer pays a monthly fee. In return they pay no fee to send money and get better rates and more money back.", b:"All four apps sell one. It brings in money every month.", base:"Needs benefits worth paying for first"},
+ {id:"referral", n:"Reward for bringing a friend", s:["careem"], c:"card", e:1, w:"A small bonus when a customer brings a friend who starts using the app.", b:"The cheapest way to grow, because customers do the advertising for us.", base:"New"},
+
+ {id:"salary-adv", n:"Part of your salary early", s:["botim"], c:"save", e:3, w:"A worker whose employer pays them through BravePay takes part of their salary early. It is paid back by itself on payday.", b:"BravePay already knows the salary and the pay date. None of the four apps know that.", base:"Uses salary payments"},
+ {id:"bill-later", n:"Pay a bill now, pay back later", s:["botim"], c:"save", e:3, w:"We pay a light or school bill today and the customer pays us back next month. Botim does this for sending money home.", b:"It helps customers in a hard week, and they stay with us.", base:"Needs permission to lend"},
+ {id:"gold", n:"Save in gold or dollars", s:["botim"], c:"save", e:2, w:"Buy small amounts of gold or dollars in the app. Botim starts from 0.1 grams of gold.", b:"Customers can protect their savings when the naira falls.", base:"Needs a partner with a licence"},
+
+ {id:"assistant", n:"Chat helper", s:["botim"], c:"help", e:1, w:"A helper you chat with. It answers questions like \"where is my transfer?\" and can start a payment.", b:"Less work for the support team, and new users find their way more easily.", base:"Uses support"}
+];
+
+const state = {src:"all", cat:"all", eff:"all", picks:[]};
+try { const v = JSON.parse(localStorage.getItem("bravepay-shortlist-v1") || "[]"); if (Array.isArray(v)) state.picks = v.filter(id => IDEAS.some(i => i.id === id)); } catch (e) {}
+const save = () => { try { localStorage.setItem("bravepay-shortlist-v1", JSON.stringify(state.picks)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+
+function chips(boxId, key, opts){
+  const box = $(boxId);
+  [["all","All"]].concat(opts).forEach(([v, label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = label; b.dataset.v = v; b.id = boxId + "-" + v;
+    b.addEventListener("click", () => { state[key] = v; render(); });
+    box.appendChild(b);
+  });
+}
+chips("f-src", "src", Object.entries(SRC).map(([k, v]) => [k, v[0]]));
+chips("f-cat", "cat", Object.entries(CAT));
+chips("f-eff", "eff", Object.entries(EFF));
+
+const cardsBox = $("cards");
+IDEAS.forEach(i => {
+  const c = document.createElement("article");
+  c.className = "card"; c.id = "idea-" + i.id;
+  const dots = [1,2,3].map(n => `<b class="${n <= i.e ? "on" : ""}"></b>`).join("");
+  c.innerHTML =
+    `<div class="tags">${i.s.map(s => `<span class="tag ${SRC[s][1]}">${SRC[s][0]}</span>`).join("")}</div>
+     <h3>${i.n}</h3>
+     <p>${i.w}</p>
+     <div class="better"><span class="label">How it helps BravePay</span><p>${i.b}</p></div>
+     <p class="base">${CAT[i.c]} · ${i.base}</p>
+     <div class="foot">
+       <span class="effort"><i aria-hidden="true">${dots}</i>${EFF[i.e]}</span>
+       <label class="pick" for="pick-${i.id}"><input type="checkbox" id="pick-${i.id}"><span>Add to shortlist</span></label>
+     </div>`;
+  c.querySelector("input").addEventListener("change", e => {
+    state.picks = e.target.checked ? state.picks.concat(i.id) : state.picks.filter(p => p !== i.id);
+    save(); render();
+  });
+  cardsBox.appendChild(c);
+});
+
+function render(){
+  [["f-src","src"],["f-cat","cat"],["f-eff","eff"]].forEach(([box, key]) =>
+    $(box).querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === String(state[key])))));
+  let shown = 0;
+  IDEAS.forEach(i => {
+    const ok = (state.src === "all" || i.s.includes(state.src)) && (state.cat === "all" || i.c === state.cat) && (state.eff === "all" || String(i.e) === String(state.eff));
+    const c = $("idea-" + i.id), picked = state.picks.includes(i.id);
+    c.hidden = !ok; c.classList.toggle("picked", picked);
+    $("pick-" + i.id).checked = picked;
+    if (ok) shown++;
+  });
+  $("count").textContent = shown === 0 ? "No ideas match. Tap \"All\" on one of the rows above." : "Showing " + shown + " of " + IDEAS.length + " ideas.";
+  const list = $("short-list");
+  list.innerHTML = state.picks.map(id => { const i = IDEAS.find(x => x.id === id); return `<li><b>${i.n}</b> (${EFF[i.e].toLowerCase()})</li>`; }).join("");
+  $("short-empty").hidden = state.picks.length > 0;
+}
+
+$("copy").addEventListener("click", () => {
+  const msg = $("copy-msg");
+  if (!state.picks.length) { msg.textContent = "Tick at least one idea first."; return; }
+  const text = "BravePay shortlist\n" + state.picks.map((id, n) => { const i = IDEAS.find(x => x.id === id); return (n + 1) + ". " + i.n + " (" + EFF[i.e].toLowerCase() + ")"; }).join("\n");
+  navigator.clipboard.writeText(text).then(() => { msg.textContent = "Copied. Now paste it into a message."; }, () => { msg.textContent = "Copying is blocked here. Select the list above and copy it by hand."; });
+});
+$("clear").addEventListener("click", () => { state.picks = []; save(); $("copy-msg").textContent = ""; render(); });
+
+render();
+</script>
+</body>
+</html>
