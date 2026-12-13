@@ -103,18 +103,15 @@ section{display:flex;flex-direction:column;gap:20px}
 .card p{font-size:.9375rem}
 .card .helps{background:var(--paper);border-radius:10px;padding:10px 12px}
 .card .helps .label{display:block;margin-bottom:2px}
-.card .from{margin-top:auto;font-size:.8125rem;color:var(--muted)}
 .badge{align-self:flex-start;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;color:var(--accent);background:var(--accent-soft)}
 details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 18px}
 summary{cursor:pointer;font-weight:600;padding:12px 0;color:var(--accent)}
 details[open]{padding-bottom:18px}
-details .cards{margin-top:8px}
-details .card{background:var(--paper)}
-details .card .helps{background:var(--surface)}
+.plain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;font-size:.9375rem}
+.plain li{padding:10px 0;border-bottom:1px solid var(--line)}
+.plain b{font-weight:600}
+@media (max-width:700px){.plain{grid-template-columns:1fr}}
 
-.today{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.today>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;font-size:.9375rem}
-@media (max-width:620px){.today{grid-template-columns:1fr}}
 .caveat{font-size:.875rem;color:var(--warn);background:var(--warn-soft);border-radius:10px;padding:12px 14px;max-width:76ch}
 
 /* moving pictures */
@@ -155,9 +152,8 @@ svg text{font-family:var(--display);font-weight:800}
 
 <header class="hero">
   <div>
-    <p class="kicker">BravePay plan, 13 December 2026</p>
     <h1>BravePay is the money app for businesses</h1>
-    <p class="lede">BravePay helps a business do three things: sell its goods, pay its staff and send invoices. This page shows how each one works. It also shows which new services are worth adding, and which ones can wait.</p>
+    <p class="lede">BravePay helps a business do three things: sell its goods, pay its staff and send invoices. This page shows how, and which new services are worth adding.</p>
   </div>
   <svg viewBox="0 0 220 260" role="img" aria-label="A phone showing a sale, a salary and an invoice, each marked as done">
     <g class="float">
@@ -234,10 +230,9 @@ svg text{font-family:var(--display);font-weight:800}
 <section class="reveal" aria-labelledby="steps-h">
   <p class="kicker">BravePay Shop</p>
   <h2 id="steps-h">How selling works, in five steps</h2>
-  <p class="sub">A business can sell digital goods. These are things sent over the internet, like e-books, courses and tickets. It can also sell physical goods. These are things you can hold, like clothes, food and phones.</p>
   <ol class="steps">
     <li><b>Open a shop</b>The business turns on selling in the app.</li>
-    <li><b>Add the goods</b>Add a photo, a price and how many are left.</li>
+    <li><b>Add the goods</b>These can be digital, like e-books and tickets, or physical, like clothes and food.</li>
     <li><b>Share the link</b>Send the shop link on WhatsApp or Instagram.</li>
     <li><b>The buyer pays</b>The buyer pays in BravePay. There is no account number to type.</li>
     <li><b>Deliver and get paid</b>The business sends the goods. The money lands in its BravePay account.</li>
@@ -246,8 +241,7 @@ svg text{font-family:var(--display);font-weight:800}
 
 <section class="why reveal" aria-labelledby="why-h">
   <h2 id="why-h">Why we keep BravePay simple</h2>
-  <p class="sub">We studied four big money apps from the Gulf: Botim, Careem Pay, Tabby and Tamara. They offer many services. Some would help a business. Many would not.</p>
-  <p class="sub">If we add everything, the app gets crowded. People will not know what BravePay is for. So we ask one question about every idea: <b>does it help a business sell, pay staff or get paid?</b></p>
+  <p class="sub">Other money apps, like Botim, Careem Pay, Tabby and Tamara, offer many services. If we add them all, the app gets crowded and people will not know what BravePay is for. So we ask one question about every idea: <b>does it help a business sell, pay staff or get paid?</b></p>
   <div class="sort">
     <a href="#g1"><span class="ans">Yes</span><b>Add first</b><span><span data-n="1"></span> ideas that fit our focus.</span></a>
     <a href="#g2"><span class="ans">A little</span><b>Maybe later</b><span><span data-n="2"></span> ideas that can help a business.</span></a>
@@ -258,33 +252,31 @@ svg text{font-family:var(--display);font-weight:800}
 <section class="reveal" id="g1" aria-labelledby="g1-h">
   <p class="kicker">Yes, it fits</p>
   <h2 id="g1-h">Add first</h2>
-  <p class="sub">These ideas help a business sell, pay staff or get paid. They make BravePay stronger at what it already does.</p>
   <div class="cards" id="cards-1"></div>
 </section>
 
 <section class="reveal" id="g2" aria-labelledby="g2-h">
   <p class="kicker">It helps a little</p>
   <h2 id="g2-h">Maybe later</h2>
-  <p class="sub">These ideas are useful to a business, but they are not the main job. We can look at them after the first group is working.</p>
-  <div class="cards" id="cards-2"></div>
+  <p class="sub">Useful to a business, but not the main job.</p>
+  <ul class="plain" id="cards-2"></ul>
 </section>
 
 <section class="reveal" id="g3" aria-labelledby="g3-h">
   <p class="kicker">It does not fit</p>
   <h2 id="g3-h">Leave for now</h2>
-  <p class="sub">These ideas work well for the other apps, but they are for everyday shoppers and not for businesses. Adding them now would crowd BravePay.</p>
+  <p class="sub">These are for everyday shoppers, not for businesses.</p>
   <details>
     <summary>Show these <span data-n="3"></span> ideas</summary>
-    <div class="cards" id="cards-3"></div>
+    <ul class="plain" id="cards-3"></ul>
   </details>
 </section>
 
-<p class="caveat">Some ideas need a licence, which is official permission, or a partner company that has one. These are lending money, sending money abroad, cards, and holding a buyer's money. Please check with our lawyer before we promise any of them. What we know about the four apps comes from research done on 12 December 2026. It may have changed since then.</p>
+<p class="caveat">Some ideas need a licence, which is official permission. We will check with our lawyer before we promise them.</p>
 
 </div>
 <script>
 const APP = {botim:"Botim", careem:"Careem Pay", tabby:"Tabby", tamara:"Tamara"};
-const EFF = {1:"Easy to add", 2:"Needs a partner company", 3:"A big project"};
 
 // g: group (1 add first, 2 maybe later, 3 leave for now), s: apps that have it (empty = our own idea),
 // e: effort 1-3, w: what it is, b: why it helps
@@ -326,15 +318,17 @@ const IDEAS = [
 ];
 
 IDEAS.forEach(i => {
-  const c = document.createElement("article");
-  c.className = "card";
-  const from = i.s.length ? "Seen in " + i.s.map(s => APP[s]).join(", ") : "Our own idea";
-  c.innerHTML =
-    `<h3>${i.n}</h3>
-     <p>${i.w}</p>
-     <div class="helps"><span class="label">${i.g === 3 ? "Why it can wait" : "Why it helps"}</span><p>${i.b}</p></div>
-     <p class="from">${from} · ${EFF[i.e]}</p>`;
-  document.getElementById("cards-" + i.g).appendChild(c);
+  const box = document.getElementById("cards-" + i.g);
+  if (i.g === 1) {
+    const c = document.createElement("article");
+    c.className = "card";
+    c.innerHTML = `<h3>${i.n}</h3><p>${i.w}</p><div class="helps"><span class="label">Why it helps</span><p>${i.b}</p></div>`;
+    box.appendChild(c);
+  } else {
+    const li = document.createElement("li");
+    li.innerHTML = `<b>${i.n}.</b> ${i.g === 2 ? i.w : i.b}`;
+    box.appendChild(li);
+  }
 });
 document.querySelectorAll("[data-n]").forEach(el => { el.textContent = IDEAS.filter(i => String(i.g) === el.dataset.n).length; });
 document.querySelector('a[href="#g3"]').addEventListener("click", () => { document.querySelector("#g3 details").open = true; });
