@@ -66,6 +66,15 @@ header,section{display:flex;flex-direction:column;gap:16px}
 .today>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .today p{font-size:.9375rem}
 
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.three>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.three .label{color:var(--accent);font-size:.875rem}
+.focus-note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:76ch}
+@media (max-width:620px){.three{grid-template-columns:1fr}}
+.tag.f1{color:var(--surface);background:var(--accent)}
+.tag.f2{color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.tag.f3{color:var(--warn);background:var(--warn-soft)}
+
 .shop{background:var(--accent-soft);border-radius:18px;padding:26px;gap:18px}
 .shop .lede{color:var(--ink)}
 .flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
@@ -125,8 +134,18 @@ button:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);ou
 <header>
   <p class="stamp">Ideas list, 13 December 2026</p>
   <h1>Services we can add to BravePay</h1>
-  <p class="lede">This is a list to choose from. We do not have to add any of it. It shows what four apps (Botim, Careem Pay, Tabby and Tamara) give their customers, and how each service could help BravePay. It also has our own idea, a BravePay shop. Those four apps work in the Gulf (Dubai and Saudi Arabia), so we would change each idea to fit Nigeria.</p>
+  <p class="lede">BravePay is built for businesses. It helps a business sell its goods, pay its staff and send invoices. This page lists services we could add. Some come from four other apps (Botim, Careem Pay, Tabby and Tamara) and some are our own ideas. We do not have to add any of them, and each one is marked by how well it fits our focus. Those four apps work in the Gulf (Dubai and Saudi Arabia), so we would change each idea to fit Nigeria.</p>
 </header>
+
+<section aria-labelledby="focus-h">
+  <h2 id="focus-h">Our focus: BravePay is for businesses</h2>
+  <div class="three">
+    <div><span class="label">1. Sell</span><p>A business sells digital goods or physical goods, and the buyer pays through BravePay.</p></div>
+    <div><span class="label">2. Pay staff</span><p>A business pays its workers' salaries through BravePay payroll, which is our tool for paying staff.</p></div>
+    <div><span class="label">3. Send invoices</span><p>A business sends a customer an invoice, which is a bill for work or goods. The customer pays it in BravePay.</p></div>
+  </div>
+  <p class="focus-note"><b>Why we stay focused.</b> Every extra service adds more buttons to the app and more work to look after. Too many services can crowd the app and hide what it is for. So we ask one question about each idea: does it help a business sell, pay staff or get paid? If it does not, it can wait.</p>
+</section>
 
 <section class="shop" aria-labelledby="shop-h">
   <span class="tag o" style="align-self:flex-start">Our own idea</span>
@@ -147,8 +166,9 @@ button:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);ou
 
 <section aria-labelledby="ideas-h">
   <h2 id="ideas-h">All the ideas</h2>
-  <p class="hint">Tap the buttons to show fewer cards. Tick the ideas you like. The ones you tick go into the list at the bottom.</p>
+  <p class="hint">The ideas that fit our focus come first. Tap the buttons to show fewer cards. Tick the ideas you like. The ones you tick go into the list at the bottom.</p>
   <div class="filters">
+    <div class="row"><span class="label" id="l-fit">How well it fits our focus</span><div class="chips" id="f-fit" role="group" aria-labelledby="l-fit"></div></div>
     <div class="row"><span class="label" id="l-src">Which app has it</span><div class="chips" id="f-src" role="group" aria-labelledby="l-src"></div></div>
     <div class="row"><span class="label" id="l-cat">Kind of service</span><div class="chips" id="f-cat" role="group" aria-labelledby="l-cat"></div></div>
     <div class="row"><span class="label" id="l-eff">How hard it is to add</span><div class="chips" id="f-eff" role="group" aria-labelledby="l-eff"></div></div>
@@ -174,7 +194,7 @@ button:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);ou
 </div>
 <script>
 const SRC = {botim:["Botim","w"], careem:["Careem Pay","w"], tabby:["Tabby","l"], tamara:["Tamara","l"], own:["Our own idea","o"]};
-const CAT = {send:"Sending and receiving money", pay:"Paying", later:"Shopping and paying later", card:"Cards and rewards", save:"Saving and borrowing", sell:"Selling", help:"Help"};
+const CAT = {sell:"Selling, invoices and staff pay", send:"Sending and receiving money", pay:"Paying", later:"Shopping and paying later", card:"Cards and rewards", save:"Saving and borrowing", help:"Help"};
 const EFF = {1:"Easy to add", 2:"Needs a partner company", 3:"Big project"};
 
 // s: sources, c: category, e: effort 1-3, w: what it is, b: how it helps BravePay, base: what it needs
@@ -187,6 +207,8 @@ const IDEAS = [
  {id:"seller-dash", n:"Sales screen for sellers", s:["own"], c:"sell", e:1, w:"One screen that shows today's sales, the items that sell most and the money still to come.", b:"It gives sellers a reason to open BravePay every day.", base:"Uses Stats"},
  {id:"checkout-btn", n:"Pay with BravePay button", s:["tabby","tamara"], c:"sell", e:3, w:"Other websites put a BravePay button on their payment page, the way shops add Tabby or Tamara.", b:"Shoppers who have never heard of BravePay will see our name.", base:"New"},
  {id:"refunds", n:"Money back and returns in the app", s:["tamara"], c:"sell", e:2, w:"A buyer asks for their money back inside the app and can see how it is going.", b:"Fewer angry calls to support, and more trust in the shop.", base:"Uses complaints"},
+ {id:"invoices", n:"Send invoices", s:["own"], c:"sell", e:1, w:"A business writes an invoice in the app and sends it to a customer. The customer taps it and pays. The app shows which invoices are paid and which are still owed.", b:"Businesses that sell services, not goods, get paid through BravePay too. It is one of our three main jobs.", base:"Uses sending money"},
+ {id:"payroll-run", n:"Pay all staff in one go", s:["own"], c:"sell", e:2, w:"A business lists its workers and their salaries once. On payday it pays everyone with one tap, and each worker gets a payslip.", b:"When a business pays salaries with BravePay, every worker gets a BravePay account too.", base:"Uses salary payments"},
 
  {id:"pay-by-phone", n:"Pay by phone number", s:["careem","botim"], c:"send", e:1, w:"Send money to a friend with only their phone number or their BravePay name.", b:"It is faster than typing a bank and account number, and it brings friends into the app.", base:"Uses sending money"},
  {id:"request", n:"Ask for money", s:["botim","careem"], c:"send", e:1, w:"Ask someone to pay you. They agree with one tap.", b:"It is useful for sharing rent, paying back debts and small traders.", base:"Uses sending money"},
@@ -217,7 +239,14 @@ const IDEAS = [
  {id:"assistant", n:"Chat helper", s:["botim"], c:"help", e:1, w:"A helper you chat with. It answers questions like \"where is my transfer?\" and can start a payment.", b:"Less work for the support team, and new users find their way more easily.", base:"Uses support"}
 ];
 
-const state = {src:"all", cat:"all", eff:"all", picks:[]};
+// f: how well the idea fits our focus (businesses selling, paying staff, sending invoices)
+const FIT = {1:"Fits our focus", 2:"Can help businesses", 3:"Outside our focus"};
+const FITMAP = {"shop-page":1,"digital-goods":1,"physical-goods":1,"pay-links":1,"buyer-protect":1,"seller-dash":1,"refunds":1,"invoices":1,"payroll-run":1,"checkout-btn":1,"qr":1,
+  "request":2,"pay-by-phone":2,"fee-first":2,"receive-abroad":2,"salary-adv":2,"referral":2,"assistant":2};
+IDEAS.forEach(i => { i.f = FITMAP[i.id] || 3; });
+IDEAS.sort((a, b) => a.f - b.f);
+
+const state = {fit:"all", src:"all", cat:"all", eff:"all", picks:[]};
 try { const v = JSON.parse(localStorage.getItem("bravepay-shortlist-v1") || "[]"); if (Array.isArray(v)) state.picks = v.filter(id => IDEAS.some(i => i.id === id)); } catch (e) {}
 const save = () => { try { localStorage.setItem("bravepay-shortlist-v1", JSON.stringify(state.picks)); } catch (e) {} };
 const $ = id => document.getElementById(id);
@@ -231,6 +260,7 @@ function chips(boxId, key, opts){
     box.appendChild(b);
   });
 }
+chips("f-fit", "fit", Object.entries(FIT));
 chips("f-src", "src", Object.entries(SRC).map(([k, v]) => [k, v[0]]));
 chips("f-cat", "cat", Object.entries(CAT));
 chips("f-eff", "eff", Object.entries(EFF));
@@ -241,7 +271,7 @@ IDEAS.forEach(i => {
   c.className = "card"; c.id = "idea-" + i.id;
   const dots = [1,2,3].map(n => `<b class="${n <= i.e ? "on" : ""}"></b>`).join("");
   c.innerHTML =
-    `<div class="tags">${i.s.map(s => `<span class="tag ${SRC[s][1]}">${SRC[s][0]}</span>`).join("")}</div>
+    `<div class="tags"><span class="tag f${i.f}">${FIT[i.f]}</span>${i.s.map(s => `<span class="tag ${SRC[s][1]}">${SRC[s][0]}</span>`).join("")}</div>
      <h3>${i.n}</h3>
      <p>${i.w}</p>
      <div class="better"><span class="label">How it helps BravePay</span><p>${i.b}</p></div>
@@ -258,11 +288,11 @@ IDEAS.forEach(i => {
 });
 
 function render(){
-  [["f-src","src"],["f-cat","cat"],["f-eff","eff"]].forEach(([box, key]) =>
+  [["f-fit","fit"],["f-src","src"],["f-cat","cat"],["f-eff","eff"]].forEach(([box, key]) =>
     $(box).querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === String(state[key])))));
   let shown = 0;
   IDEAS.forEach(i => {
-    const ok = (state.src === "all" || i.s.includes(state.src)) && (state.cat === "all" || i.c === state.cat) && (state.eff === "all" || String(i.e) === String(state.eff));
+    const ok = (state.fit === "all" || String(i.f) === String(state.fit)) && (state.src === "all" || i.s.includes(state.src)) && (state.cat === "all" || i.c === state.cat) && (state.eff === "all" || String(i.e) === String(state.eff));
     const c = $("idea-" + i.id), picked = state.picks.includes(i.id);
     c.hidden = !ok; c.classList.toggle("picked", picked);
     $("pick-" + i.id).checked = picked;
